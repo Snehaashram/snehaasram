@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import CTA from "../components/CTA";
 
 // ✅ Web3Forms Access Key — get yours free at https://web3forms.com (use chinmyaswain207@gmail.com)
-const WEB3FORMS_KEY = "YOUR_ACCESS_KEY_HERE";
+const WEB3FORMS_KEY = "026b37c3-9fdd-4efc-aefd-6b62ecdf2c19";
 
 const Contact = () => {
   const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
@@ -19,9 +19,12 @@ const Contact = () => {
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           access_key: WEB3FORMS_KEY,
-          subject: `Contact Form: ${formData.subject}`,
+          subject: `[Sneh Aashram] Contact: ${formData.subject}`,
           from_name: formData.name,
-          ...formData,
+          email: formData.email,
+          replyto: formData.email,
+          name: formData.name,
+          message: formData.message,
         }),
       });
       const data = await res.json();

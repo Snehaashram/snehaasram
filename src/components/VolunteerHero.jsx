@@ -1,7 +1,7 @@
 import React, { useState, useEffect } from "react";
 
 // ✅ Web3Forms Access Key — get yours free at https://web3forms.com
-const WEB3FORMS_KEY = "YOUR_ACCESS_KEY_HERE";
+const WEB3FORMS_KEY = "026b37c3-9fdd-4efc-aefd-6b62ecdf2c19";
 
 const VolunteerHero = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
@@ -20,12 +20,14 @@ const VolunteerHero = () => {
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify({
           access_key: WEB3FORMS_KEY,
-          subject: `New Volunteer Registration: ${volForm.name}`,
+          subject: `[Sneh Aashram] New Volunteer: ${volForm.name}`,
           from_name: volForm.name,
           email: volForm.email,
+          replyto: volForm.email,
+          name: volForm.name,
           phone: volForm.phone,
           category: volForm.category,
-          note: volForm.note,
+          message: volForm.note || "No note provided",
         }),
       });
       const data = await res.json();
