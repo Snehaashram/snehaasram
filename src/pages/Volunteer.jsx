@@ -95,7 +95,7 @@ function Volunteer({ onVisit }) {
                <svg className="w-32 h-32" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
              </div>
              <h2 className="text-4xl font-bold text-stone-900 mb-12 italic font-serif">Becoming a part of Sneh is <span className="text-amber-600 underline">simple</span></h2>
-             <div className="grid grid-cols-1 md:grid-cols-4 gap-8 relative z-10">
+              <div className="grid grid-cols-1 md:grid-cols-4 gap-8 relative z-10">
                 {[
                   "Fill Registration",
                   "Attend Orientation",
@@ -107,7 +107,15 @@ function Volunteer({ onVisit }) {
                     <p className="text-stone-900 font-bold text-sm leading-tight">{step}</p>
                   </div>
                 ))}
-             </div>
+              </div>
+              <div className="mt-16 relative z-10">
+                <button 
+                  onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                  className="px-10 py-5 bg-amber-500 text-stone-900 rounded-2xl font-bold text-lg hover:bg-amber-400 transition-all hover:scale-105 shadow-xl shadow-amber-900/10"
+                >
+                  Apply to Register Now
+                </button>
+              </div>
           </div>
         </div>
       </section>

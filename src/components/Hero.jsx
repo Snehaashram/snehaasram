@@ -2,7 +2,7 @@ import React from "react";
 
 const Hero = ({ onDonate }) => {
   return (
-    <section className="relative min-h-[90vh] pt-30 flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-screen py-10 md:py-20 flex items-center justify-center overflow-hidden">
       {/* Background Image with sophisticated overlay */}
       <div className="absolute inset-0 z-0">
         <img
@@ -10,10 +10,11 @@ const Hero = ({ onDonate }) => {
           alt="Serene Aashram Environment"
           className="w-full h-full object-cover scale-105 animate-subtle-zoom"
         />
-        <div className="absolute inset-0 bg-gradient-to-r from-stone-900/80 via-stone-900/60 to-transparent"></div>
+        <div className="absolute inset-0 bg-gradient-to-r from-stone-900/90 via-stone-900/60 to-transparent"></div>
+        <div className="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-stone-950/80 to-transparent"></div>
       </div>
 
-      <div className="container mx-auto px-6 relative z-10">
+      <div className="container mx-auto px-6 relative z-10 mt-6 md:mt-12">
         <div className="max-w-3xl">
           {/* Tagline */}
           <div className="inline-flex items-center space-x-2 bg-amber-500/20 border border-amber-500/30 backdrop-blur-md px-4 py-2 rounded-full mb-6">
@@ -24,7 +25,7 @@ const Hero = ({ onDonate }) => {
           </div>
 
           {/* Main Heading */}
-          <h1 className="text-4xl md:text-7xl font-bold text-white leading-tight mb-2">
+          <h1 className="text-4xl md:text-7xl font-bold text-white leading-tight mb-4">
             Where Every <span className="text-amber-400 italic font-serif">Sunset</span> is a New Beginning
           </h1>
 
@@ -60,23 +61,23 @@ const Hero = ({ onDonate }) => {
             </button>
           </div>
 
-          {/* Simple Features Indicators - ORIGINAL VERSION */}
-          <div className="mt-16 grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-white/10 pt-8">
+          {/* Simple Features Indicators - RESTORED & VISIBILITY FIXED */}
+          <div className="mt-2 grid grid-cols-2 md:grid-cols-4 gap-8 border-t border-white/10 pt-4">
             <div>
               <p className="text-amber-400 text-2xl font-bold mb-1">24/7</p>
-              <p className="text-stone-400 text-sm">Medical Care</p>
+              <p className="text-white text-sm font-medium opacity-90">Medical Care</p>
             </div>
             <div>
               <p className="text-amber-400 text-2xl font-bold mb-1">Organic</p>
-              <p className="text-stone-400 text-sm">Dietary Plans</p>
+              <p className="text-white text-sm font-medium opacity-90">Dietary Plans</p>
             </div>
             <div>
               <p className="text-amber-400 text-2xl font-bold mb-1">Spiritual</p>
-              <p className="text-stone-400 text-sm">Wellness Programs</p>
+              <p className="text-white text-sm font-medium opacity-90">Wellness Programs</p>
             </div>
             <div>
               <p className="text-amber-400 text-2xl font-bold mb-1">1:2</p>
-              <p className="text-stone-400 text-sm">Staff Ratio</p>
+              <p className="text-white text-sm font-medium opacity-90">Staff Ratio</p>
             </div>
           </div>
         </div>

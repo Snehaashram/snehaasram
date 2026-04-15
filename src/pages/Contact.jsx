@@ -93,7 +93,7 @@ const Contact = () => {
                   </div>
                   <div className="flex-1 min-w-0 w-full overflow-hidden">
                     <h4 className="text-xl font-bold text-stone-900 mb-1">Email Us</h4>
-                    <p className="text-stone-600 break-words w-full overflow-hidden block text-sm sm:text-base">contact@snehaashram.org</p>
+                    <p className="text-stone-600 break-words w-full overflow-hidden block text-sm sm:text-base">chinmyaswain207@gmail.com</p>
                   </div>
                 </div>
 
