@@ -2,7 +2,7 @@ import React from "react";
 
 const AboutHero = () => {
   return (
-    <section className="relative pt-40 pb-28 bg-stone-900 overflow-hidden">
+    <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 bg-stone-900 overflow-hidden">
       {/* Background Decor */}
       <div className="absolute inset-0 opacity-20">
         <img 
@@ -14,12 +14,12 @@ const AboutHero = () => {
       </div>
 
       <div className="container mx-auto px-6 relative z-10 text-center">
-        <span className="text-amber-500 font-bold tracking-widest uppercase text-sm mb-4 block">Our Story</span>
-        <h1 className="text-4xl md:text-7xl font-bold text-white mb-8 leading-tight">
+        <span className="text-amber-500 font-bold tracking-widest uppercase text-xs sm:text-sm mb-4 block">Our Story</span>
+        <h1 className="text-3xl sm:text-5xl md:text-7xl font-bold text-white mb-6 md:mb-8 leading-tight tracking-tight">
           A Legacy of <span className="text-amber-400 italic font-serif">Compassion</span>
         </h1>
 
-        <p className="max-w-3xl mx-auto text-xl text-stone-300 leading-relaxed">
+        <p className="max-w-3xl mx-auto text-lg md:text-xl text-stone-300 leading-relaxed">
           Sneh Aashram Old Age Home is not just an initiative — it is a heartfelt 
           mission built on compassion, respect, and humanity. We are dedicated 
           to creating a safe, loving, and dignified environment for our elders.

@@ -70,7 +70,7 @@ const VolunteerHero = () => {
   ];
 
   return (
-    <section className="relative pt-48 pb-32 bg-stone-900 overflow-hidden">
+    <section className="relative pt-32 pb-16 md:pt-48 md:pb-32 bg-stone-900 overflow-hidden">
       <div className="absolute inset-0">
         <img
           src="https://images.unsplash.com/photo-1559027615-cd99713b8ecb?auto=format&fit=crop&q=80&w=2000"
@@ -83,23 +83,23 @@ const VolunteerHero = () => {
 
       <div className="container mx-auto px-6 relative z-10">
         <div className="flex flex-col lg:flex-row gap-12 items-center">
-          <div className="lg:w-2/3">
-            <div className="inline-flex items-center space-x-2 bg-emerald-500/10 border border-emerald-500/20 px-4 py-2 rounded-full mb-8 backdrop-blur-md">
+          <div className="lg:w-2/3 text-center md:text-left">
+            <div className="inline-flex items-center space-x-2 bg-emerald-500/10 border border-emerald-500/20 px-4 py-2 rounded-full mb-6 md:mb-8 backdrop-blur-md">
               <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
-              <span className="text-emerald-400 text-xs font-bold uppercase tracking-widest">
+              <span className="text-emerald-400 text-[10px] md:text-xs font-bold uppercase tracking-widest">
                 Direct Impact Service
               </span>
             </div>
-            <h1 className="text-4xl md:text-7xl font-bold text-white mb-8 leading-tight">
-              Where Your <span className="text-emerald-400 italic font-serif">Service</span> <br />Touches a Soul.
+            <h1 className="text-3xl sm:text-5xl md:text-7xl font-bold text-white mb-6 md:mb-8 leading-tight tracking-tight">
+              Where Your <span className="text-emerald-400 italic font-serif">Service</span> <br className="hidden md:block" />Touches a Soul.
             </h1>
 
-            <p className="text-xl text-stone-200 leading-relaxed mb-10 max-w-2xl">
+            <p className="text-lg sm:text-xl text-stone-200 leading-relaxed mb-8 md:mb-10 max-w-2xl mx-auto md:mx-0">
               Volunteering at Sneh Aashram is about more than just tasks — it's about
               bonding, feeding, learning, and sharing joy with our elders who
               await your warmth.
             </p>
-            <div className="flex flex-wrap gap-4">
+            <div className="flex flex-wrap justify-center md:justify-start gap-4">
               <button
                 onClick={() => setIsRegisterModalOpen(true)}
                 className="px-10 py-5 bg-emerald-500 text-stone-900 rounded-2xl font-bold text-lg hover:bg-emerald-400 transition-all hover:scale-105 shadow-xl shadow-emerald-900/40"
@@ -110,8 +110,8 @@ const VolunteerHero = () => {
           </div>
 
           {/* RESPONSIBLE FIX: Impact Card visible on all devices */}
-          <div className="w-full lg:w-1/3 mt-12 lg:mt-0">
-            <div className="bg-white/10 backdrop-blur-xl border border-white/20 p-8 rounded-[3rem] shadow-2xl animate-in fade-in slide-in-from-right-10 duration-1000">
+          <div className="w-full lg:w-1/3 mt-8 md:mt-12 lg:mt-0 max-w-md mx-auto">
+            <div className="bg-white/10 backdrop-blur-xl border border-white/20 p-6 md:p-8 rounded-[2.5rem] md:rounded-[3rem] shadow-2xl animate-in fade-in slide-in-from-right-10 duration-1000">
               <div className="flex -space-x-3 mb-6">
                 {[
                   "/abtar1.png", 
@@ -119,19 +119,19 @@ const VolunteerHero = () => {
                   "/abtar3.png",
                   "/abtar4.png"
                 ].map((imgSrc, i) => (
-                  <div key={i} className="w-12 h-12 rounded-full border-2 border-emerald-500 overflow-hidden bg-stone-100 shrink-0">
+                  <div key={i} className="w-10 h-10 md:w-12 md:h-12 rounded-full border-2 border-emerald-500 overflow-hidden bg-stone-100 shrink-0">
                     <img src={imgSrc} alt={`Volunteer ${i + 1}`} className="w-full h-full object-cover" />
                   </div>
                 ))}
-                <div className="w-12 h-12 rounded-full border-2 border-emerald-500 bg-emerald-500 flex items-center justify-center text-stone-900 font-bold text-xs">+500</div>
+                <div className="w-10 h-10 md:w-12 md:h-12 rounded-full border-2 border-emerald-500 bg-emerald-500 flex items-center justify-center text-stone-900 font-bold text-xs">+500</div>
               </div>
-              <h4 className="text-white font-bold text-xl mb-2">Joining the Helping Hands</h4>
+              <h4 className="text-white font-bold text-lg md:text-xl mb-2">Joining the Helping Hands</h4>
               <p className="text-stone-300 text-sm leading-relaxed mb-6">
                 Join our active community of 500+ volunteers making a difference every single day.
               </p>
-              <div className="space-y-3">
+              <div className="flex flex-wrap gap-x-4 gap-y-2">
                 {["Meal Support", "Physical Therapy", "Emotional Comfort"].map(item => (
-                  <div key={item} className="flex items-center gap-2 text-emerald-400 text-xs font-bold font-serif italic">
+                  <div key={item} className="flex items-center gap-2 text-emerald-400 text-[10px] md:text-xs font-bold font-serif italic">
                     <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
                     {item}
                   </div>

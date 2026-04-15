@@ -9,11 +9,11 @@ function Volunteer({ onVisit }) {
       <VolunteerHero />
 
       {/* Why Volunteer Section */}
-      <section className="py-16 lg:py-24 bg-white overflow-hidden">
+      <section className="py-12 md:py-24 bg-white overflow-hidden">
         <div className="container mx-auto px-6">
-          <div className="flex flex-col md:flex-row gap-16 items-center">
+          <div className="flex flex-col md:flex-row gap-12 md:gap-16 items-center">
             <div className="md:w-1/2">
-              <h2 className="text-4xl md:text-5xl font-bold text-stone-900 mb-8 font-serif italic">Why <span className="text-amber-600">Volunteer</span> With Us?</h2>
+              <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold text-stone-900 mb-6 md:mb-8 font-serif italic tracking-tight">Why <span className="text-amber-600">Volunteer</span> With Us?</h2>
               <div className="space-y-6">
                 {[
                   "Spend meaningful time with senior citizens",
@@ -32,7 +32,7 @@ function Volunteer({ onVisit }) {
             </div>
             <div className="md:w-1/2 relative mt-12 md:mt-0">
                {/* Main Premium Image */}
-               <div className="relative rounded-[2.5rem] overflow-hidden shadow-2xl z-10 border-8 border-white h-[350px] md:h-[450px] group">
+               <div className="relative rounded-[2rem] md:rounded-[2.5rem] overflow-hidden shadow-2xl z-10 border-4 md:border-8 border-white h-[300px] md:h-[450px] group">
                  <img 
                    src="/volunteer2.jpeg" 
                    alt="Volunteer with elders" 
@@ -46,25 +46,19 @@ function Volunteer({ onVisit }) {
                {/* Decorative Artistic Elements */}
                <div className="absolute top-6 -right-6 md:top-10 md:-right-10 w-full h-full bg-amber-100 rounded-[2.5rem] -z-10"></div>
                <div className="absolute -bottom-6 -left-6 md:-bottom-10 md:-left-10 w-32 h-32 bg-emerald-50 rounded-full -z-10"></div>
-               
-               {/* Floating Stat Badge */}
-               <div className="absolute -left-8 top-1/2 -translate-y-1/2 bg-white p-6 rounded-3xl shadow-xl z-20 border border-stone-100 hidden lg:block animate-pulse-slow">
-                  <p className="text-amber-500 font-bold text-3xl mb-1">100%</p>
-                  <p className="text-stone-600 text-xs font-bold uppercase tracking-widest">Pure Joy</p>
-               </div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Ways to Contribute Grid */}
-      <section className="py-16 lg:py-24 bg-stone-900 text-white">
+      <section className="py-12 md:py-24 bg-stone-900 text-white">
         <div className="container mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold mb-4">Ways You Can <span className="text-amber-500">Contribute</span></h2>
-            <p className="text-stone-400">Whatever your skills, there is a place for you in our family.</p>
+          <div className="text-center mb-12 md:mb-16">
+            <h2 className="text-2xl sm:text-4xl font-bold mb-4 tracking-tight">Ways You Can <span className="text-amber-500">Contribute</span></h2>
+            <p className="text-stone-400 text-sm sm:text-base">Whatever your skills, there is a place for you in our family.</p>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 md:gap-8">
             {[
               { title: "Personal Support", items: ["Storytelling", "Conversations", "Birthdays"] },
               { title: "Activity Engagement", items: ["Wellness", "Music/Art", "Digital Skill"] },
@@ -72,11 +66,11 @@ function Volunteer({ onVisit }) {
               { title: "Support Services", items: ["Awareness", "Fundraising", "Admin"] }
             ].map((cat, i) => (
               <div key={i} className="p-8 border border-white/10 rounded-3xl hover:bg-white/5 transition-all">
-                <h3 className="text-xl font-bold mb-6 text-amber-500">{cat.title}</h3>
+                <h3 className="text-lg md:text-xl font-bold mb-6 text-amber-500">{cat.title}</h3>
                 <ul className="space-y-4">
                   {cat.items.map((item, j) => (
                     <li key={j} className="text-stone-400 text-sm flex items-center gap-2">
-                       <span className="w-1 h-1 bg-stone-600 rounded-full"></span>
+                       <span className="w-1.5 h-1.5 bg-stone-600 rounded-full"></span>
                        {item}
                     </li>
                   ))}
@@ -88,14 +82,14 @@ function Volunteer({ onVisit }) {
       </section>
 
       {/* Enrollment Section */}
-      <section className="py-16 lg:py-24 bg-white">
+      <section className="py-12 md:py-24 bg-white">
         <div className="container mx-auto px-6">
-          <div className="max-w-4xl mx-auto bg-stone-50 rounded-[3rem] p-12 md:p-20 text-center relative overflow-hidden">
+          <div className="max-w-4xl mx-auto bg-stone-50 rounded-[2.5rem] md:rounded-[3rem] p-8 md:p-20 text-center relative overflow-hidden">
              <div className="absolute top-0 right-0 p-8 text-amber-500/20">
-               <svg className="w-32 h-32" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+               <svg className="w-24 h-24 md:w-32 md:h-32" fill="currentColor" viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
              </div>
-             <h2 className="text-4xl font-bold text-stone-900 mb-12 italic font-serif">Becoming a part of Sneh is <span className="text-amber-600 underline">simple</span></h2>
-              <div className="grid grid-cols-1 md:grid-cols-4 gap-8 relative z-10">
+             <h2 className="text-2xl sm:text-4xl font-bold text-stone-900 mb-8 md:mb-12 italic font-serif tracking-tight">Becoming a part of Sneh is <span className="text-amber-600 underline">simple</span></h2>
+              <div className="grid grid-cols-2 md:grid-cols-4 gap-6 md:gap-8 relative z-10">
                 {[
                   "Fill Registration",
                   "Attend Orientation",
@@ -103,8 +97,8 @@ function Volunteer({ onVisit }) {
                   "Start Making Difference"
                 ].map((step, i) => (
                   <div key={i}>
-                    <p className="text-6xl font-black text-stone-200 mb-4">{i + 1}</p>
-                    <p className="text-stone-900 font-bold text-sm leading-tight">{step}</p>
+                    <p className="text-4xl md:text-6xl font-black text-stone-200 mb-2 md:mb-4">{i + 1}</p>
+                    <p className="text-stone-900 font-bold text-xs md:text-sm leading-tight">{step}</p>
                   </div>
                 ))}
               </div>
@@ -121,10 +115,10 @@ function Volunteer({ onVisit }) {
       </section>
 
       {/* NEW FEATURE: Volunteer Personas (Who Can Join) */}
-      <section className="py-16 lg:py-24 bg-stone-50">
+      <section className="py-12 md:py-24 bg-stone-50">
         <div className="container mx-auto px-6">
-          <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-stone-900 mb-4 italic font-serif">❤️ Who Can <span className="text-amber-600">Join?</span></h2>
+          <div className="text-center mb-12 md:mb-16">
+            <h2 className="text-2xl sm:text-4xl font-bold text-stone-900 mb-4 italic font-serif tracking-tight">❤️ Who Can <span className="text-amber-600">Join?</span></h2>
             <p className="text-stone-600">No special experience is required — just a willingness to care.</p>
           </div>
           <div className="grid grid-cols-2 md:grid-cols-4 gap-6">

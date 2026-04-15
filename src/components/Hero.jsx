@@ -2,7 +2,7 @@ import React from "react";
 
 const Hero = ({ onDonate }) => {
   return (
-    <section className="relative min-h-screen py-10 md:py-20 flex items-center justify-center overflow-hidden">
+    <section className="relative min-h-screen py-12 md:py-20 flex items-center justify-center overflow-hidden">
       {/* Background Image with sophisticated overlay */}
       <div className="absolute inset-0 z-0">
         <img
@@ -25,7 +25,7 @@ const Hero = ({ onDonate }) => {
           </div>
 
           {/* Main Heading */}
-          <h1 className="text-4xl md:text-7xl font-bold text-white leading-tight mb-4">
+          <h1 className="text-3xl sm:text-5xl md:text-7xl font-bold text-white leading-tight mb-4">
             Where Every <span className="text-amber-400 italic font-serif">Sunset</span> is a New Beginning
           </h1>
 

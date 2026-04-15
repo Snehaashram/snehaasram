@@ -57,10 +57,10 @@ const services = [
 
 const Services = () => {
   return (
-    <section id="facilities" className="py-16 lg:py-24 bg-stone-50">
+    <section id="facilities" className="py-12 md:py-24 bg-stone-50">
       <div className="container mx-auto px-6">
-        <div className="text-center max-w-3xl mx-auto mb-16">
-          <h2 className="text-3xl md:text-5xl font-bold text-stone-900 mb-6">Designed for <span className="text-amber-600 italic font-serif">Living</span> Fully</h2>
+        <div className="text-center max-w-3xl mx-auto mb-12 md:mb-16">
+          <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold text-stone-900 mb-4 md:mb-6 tracking-tight">Designed for <span className="text-amber-600 italic font-serif">Living</span> Fully</h2>
           <p className="text-lg text-stone-600">
 
             We provide a comprehensive range of services tailored to ensure that 

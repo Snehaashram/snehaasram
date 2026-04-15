@@ -2,11 +2,11 @@ import React from "react";
 
 const MissionVision = () => {
   return (
-    <section className="py-16 lg:py-24 bg-white">
+    <section className="py-12 md:py-24 bg-white">
       <div className="container mx-auto px-6">
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-24">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-12 items-center mb-16 md:mb-24">
           <div className="order-2 md:order-1">
-            <h2 className="text-4xl font-bold text-stone-900 mb-6 font-serif italic text-amber-600">Our Mission</h2>
+            <h2 className="text-2xl sm:text-4xl font-bold text-stone-900 mb-6 font-serif italic text-amber-600 tracking-tight">Our Mission</h2>
             <p className="text-lg text-stone-600 leading-relaxed mb-8">
               Sneh Aashram aims to bridge the gap in today’s fast-paced world by building 
               a “home away from home,” where every resident is treated like family.
@@ -19,12 +19,12 @@ const MissionVision = () => {
                 "To ensure dignity, safety, and respect for all residents"
               ].map((item, i) => (
                 <div key={i} className="flex items-center space-x-3 text-stone-800 font-medium">
-                  <div className="w-6 h-6 rounded-full bg-amber-100 flex items-center justify-center text-amber-600">
+                  <div className="w-6 h-6 rounded-full bg-amber-100 flex items-center justify-center text-amber-600 shrink-0">
                     <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                       <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
                     </svg>
                   </div>
-                  <span>{item}</span>
+                  <span className="text-sm sm:text-base">{item}</span>
                 </div>
               ))}
             </div>
@@ -49,7 +49,7 @@ const MissionVision = () => {
             />
           </div>
           <div>
-            <h2 className="text-4xl font-bold text-stone-900 mb-6 font-serif italic text-amber-600">Our Vision</h2>
+            <h2 className="text-2xl sm:text-4xl font-bold text-stone-900 mb-6 font-serif italic text-amber-600 tracking-tight">Our Vision</h2>
             <p className="text-lg text-stone-600 leading-relaxed">
               We envision a world where every elderly person is celebrated as a 
               living library of wisdom. Sneh Aashram aspires to be the global benchmark 

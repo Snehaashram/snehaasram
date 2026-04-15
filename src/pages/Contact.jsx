@@ -42,7 +42,7 @@ const Contact = () => {
   return (
     <main className="bg-white">
       {/* Hero Section */}
-      <section className="relative py-16 lg:py-24 bg-stone-900 overflow-hidden">
+      <section className="relative py-12 md:py-24 bg-stone-900 overflow-hidden">
         <div className="absolute inset-0 opacity-20">
           <img
             src="/contact.jpeg"
@@ -50,24 +50,24 @@ const Contact = () => {
             className="w-full h-full object-cover"
           />
         </div>
-        <div className="container mx-auto px-6 relative z-10 text-center mt-6">
-          <h1 className="text-4xl md:text-7xl font-bold text-white mb-6">
+        <div className="container mx-auto px-6 relative z-10 text-center mt-4 md:mt-6">
+          <h1 className="text-3xl sm:text-5xl md:text-7xl font-bold text-white mb-6 tracking-tight">
             Contact <span className="text-amber-400 font-serif italic">Us</span>
           </h1>
-          <p className="text-xl text-stone-300 max-w-2xl mx-auto">
+          <p className="text-lg sm:text-xl text-stone-300 max-w-2xl mx-auto">
             Have questions or want to visit? We're here to help and welcome you to our family.
           </p>
         </div>
       </section>
 
       {/* Contact Information & Form */}
-      <section id="contact-form" className="py-16 lg:py-24 scroll-mt-24">
+      <section id="contact-form" className="py-12 md:py-24 scroll-mt-24">
         <div className="container mx-auto px-6">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-16">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 md:gap-16">
             {/* Contact Details */}
             <div>
-              <h2 className="text-4xl font-bold text-stone-900 mb-8 italic font-serif">Contact Information</h2>
-              <p className="text-stone-600 text-lg mb-12">
+              <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-stone-900 mb-6 md:mb-8 italic font-serif">Contact Information</h2>
+              <p className="text-stone-600 text-lg mb-8 md:mb-12">
                 Whether you're interested in our services, want to volunteer, or just want to say hello, feel free to reach out.
               </p>
 

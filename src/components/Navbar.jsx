@@ -61,15 +61,15 @@ function Navbar() {
               ? "bg-white/90 backdrop-blur-lg border-stone-200 shadow-xl" 
               : "bg-white/10 backdrop-blur-md border-white/20"
           }`}>
-            <Link to="/" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-3 md:gap-4 group/logo">
+            <Link to="/" onClick={() => setIsMobileMenuOpen(false)} className="flex items-center gap-2 md:gap-4 group/logo">
               <img 
                 src="/logo.png" 
                 alt="Sneh Aashram" 
                 className={`transition-all duration-300 object-contain rounded-full bg-white p-1 shadow-lg shrink-0 ${
-                  isScrolled ? "h-10 w-10 md:h-14 md:w-14" : "h-12 w-12 md:h-18 md:w-18"
+                  isScrolled ? "h-8 w-8 md:h-12 md:w-12" : "h-10 w-10 md:h-16 md:w-16"
                 }`}
               />
-              <span className={`text-xl sm:text-2xl md:text-3xl font-bold tracking-tighter transition-colors ${
+              <span className={`text-lg sm:text-xl md:text-3xl font-bold tracking-tighter transition-colors ${
                 isScrolled ? "text-stone-900" : "text-white"
               }`}>
                 Sneh <span className="text-amber-500 font-serif italic font-medium drop-shadow-sm">Aashram</span>

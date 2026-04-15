@@ -160,7 +160,7 @@ const ServiceDetail = ({ onVisit }) => {
   return (
     <div className="min-h-screen bg-stone-50 flex flex-col">
       {/* Hero Section */}
-      <section className="relative h-[65vh] md:h-[75vh] flex items-center justify-center overflow-hidden">
+      <section className="relative h-[60vh] md:h-[70vh] flex items-center justify-center overflow-hidden">
         <div className="absolute inset-0 transition-transform duration-[2000ms] scale-105 hover:scale-100">
           <img 
             src={service.image} 
@@ -172,12 +172,12 @@ const ServiceDetail = ({ onVisit }) => {
           <div className="absolute inset-0 bg-gradient-to-b from-stone-900/90 via-stone-900/40 to-transparent"></div>
         </div>
         
-        <div className="container mx-auto px-6 relative z-10 text-center text-white mt-12 ">
+        <div className="container mx-auto px-6 relative z-10 text-center text-white mt-8 md:mt-12">
           <div className="animate-in fade-in slide-in-from-bottom-8 duration-1000">
-            <h1 className="text-4xl md:text-8xl font-bold mb-6 tracking-tight leading-tight uppercase font-serif">
+            <h1 className="text-3xl sm:text-5xl md:text-7xl lg:text-8xl font-bold mb-6 tracking-tight leading-tight uppercase font-serif">
               {service.title}
             </h1>
-            <p className="text-lg md:text-2xl font-light text-stone-100 max-w-2xl mx-auto italic">
+            <p className="text-base sm:text-lg md:text-2xl font-light text-stone-100 max-w-2xl mx-auto italic">
               "{service.subtitle}"
             </p>
           </div>

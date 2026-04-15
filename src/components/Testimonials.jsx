@@ -43,18 +43,18 @@ const Testimonials = () => {
   }, [isModalOpen]);
 
   return (
-    <section id="testimonials" className="py-16 lg:py-24 bg-stone-900 text-white overflow-hidden relative">
+    <section id="testimonials" className="py-12 md:py-24 bg-stone-900 text-white overflow-hidden relative">
       {/* Decorative texture or glow */}
       <div className="absolute top-0 right-0 w-96 h-96 bg-amber-500/10 blur-[120px] rounded-full"></div>
       
       <div className="container mx-auto px-6 relative z-10">
-        <div className="flex flex-col lg:flex-row gap-16 items-center">
-          <div className="lg:w-1/3">
-            <span className="text-amber-400 font-bold tracking-widest uppercase text-sm mb-4 block">Resident Stories</span>
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 leading-tight">
+        <div className="flex flex-col lg:flex-row gap-12 md:gap-16 items-center">
+          <div className="lg:w-1/3 text-center lg:text-left">
+            <span className="text-amber-400 font-bold tracking-widest uppercase text-xs sm:text-sm mb-4 block">Resident Stories</span>
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold mb-6 leading-tight tracking-tight">
               Voices of <span className="text-amber-400 italic font-serif">Happiness</span>
             </h2>
-            <p className="text-stone-400 text-lg mb-8">
+            <p className="text-stone-400 text-base sm:text-lg mb-8">
               Don't just take our word for it. Hear from the beautiful souls who call Sneh Aashram their home.
             </p>
             <button 

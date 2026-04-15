@@ -2,7 +2,7 @@ import React from "react";
 
 const Philosophy = () => {
   return (
-    <section className="py-16 lg:py-24 bg-white overflow-hidden">
+    <section className="py-12 md:py-24 bg-white overflow-hidden">
       <div className="container mx-auto px-6">
         <div className="flex flex-col md:flex-row items-center gap-16">
           <div className="md:w-1/2 relative">
@@ -20,7 +20,7 @@ const Philosophy = () => {
           
           <div className="md:w-1/2">
             <span className="text-amber-600 font-bold tracking-widest uppercase text-sm mb-4 block">Our Philosophy</span>
-            <h2 className="text-3xl md:text-5xl font-bold text-stone-900 mb-8 leading-tight">
+            <h2 className="text-2xl sm:text-4xl md:text-5xl font-bold text-stone-900 mb-6 md:mb-8 leading-tight">
               A Culture of <span className="text-amber-600 italic font-serif">Seva</span> and Infinite Love
             </h2>
             <p className="text-lg text-stone-600 mb-6 leading-relaxed">

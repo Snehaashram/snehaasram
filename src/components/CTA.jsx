@@ -3,18 +3,18 @@ import { Link } from "react-router-dom";
 
 const CTA = ({ onVisitHome }) => {
   return (
-    <section className="py-16 lg:py-24 bg-white relative overflow-hidden">
+    <section className="py-12 md:py-24 bg-white relative overflow-hidden">
       <div className="container mx-auto px-6">
-        <div className="bg-amber-500 rounded-[3rem] p-12 md:p-24 relative overflow-hidden flex flex-col items-center text-center">
+        <div className="bg-amber-500 rounded-[2.5rem] md:rounded-[3rem] p-8 md:p-24 relative overflow-hidden flex flex-col items-center text-center">
           {/* Decorative background shapes */}
           <div className="absolute top-0 right-0 w-64 h-64 bg-white/10 rounded-full -translate-y-1/2 translate-x-1/2"></div>
           <div className="absolute bottom-0 left-0 w-80 h-80 bg-stone-900/5 rounded-full translate-y-1/2 -translate-x-1/3"></div>
           
-          <div className="relative z-10 max-w-2xl">
-            <h2 className="text-4xl md:text-6xl font-bold text-stone-900 mb-8 leading-tight">
+          <div className="relative z-10 max-w-2xl px-2">
+            <h2 className="text-2xl sm:text-4xl md:text-6xl font-bold text-stone-900 mb-6 md:mb-8 leading-tight tracking-tight">
               Ready to Share the <span className="italic font-serif">Warmth?</span>
             </h2>
-            <p className="text-xl text-stone-800 mb-12 leading-relaxed">
+            <p className="text-lg sm:text-xl text-stone-800 mb-10 md:mb-12 leading-relaxed">
               Whether you want to find a home for your loved ones, volunteer your time, 
               or support us through donations—every bit of 'Sneh' (Love) counts.
             </p>
