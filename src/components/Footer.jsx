@@ -97,7 +97,7 @@ function Footer({ onDonate }) {
         <div className="pt-12 border-t border-white/5 flex flex-col md:flex-row justify-between items-center text-xs text-stone-500">
           <p>© 2026 Sneh Aashram Old Age Home. Built with Love & Dignity.</p>
           <p className="mt-2 md:mt-0">
-          © 2026 Created by <a href="https://trackepay.in" target="_blank" rel="noopener noreferrer" className="text-amber-500 hover:text-amber-400 hover:underline transition-all font-bold tracking-wide">TrackePay</a>
+          © 2026 Developed by <a href="https://www.trackepay.in" target="_blank" rel="noopener noreferrer" className="text-amber-500 hover:text-amber-400 hover:underline transition-all font-bold tracking-wide">TrackePay</a>
           </p>
         </div>
       </div>

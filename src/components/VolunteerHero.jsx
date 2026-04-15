@@ -1,8 +1,44 @@
 import React, { useState, useEffect } from "react";
 
+// ✅ Web3Forms Access Key — get yours free at https://web3forms.com
+const WEB3FORMS_KEY = "YOUR_ACCESS_KEY_HERE";
+
 const VolunteerHero = () => {
   const [isModalOpen, setIsModalOpen] = useState(false);
   const [isRegisterModalOpen, setIsRegisterModalOpen] = useState(false);
+  const [volForm, setVolForm] = useState({ name: "", email: "", phone: "", category: "Daily Compassion Care", note: "" });
+  const [volStatus, setVolStatus] = useState("idle"); // idle | loading | success | error
+
+  const handleVolChange = (e) => setVolForm({ ...volForm, [e.target.name]: e.target.value });
+
+  const handleVolSubmit = async (e) => {
+    e.preventDefault();
+    setVolStatus("loading");
+    try {
+      const res = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({
+          access_key: WEB3FORMS_KEY,
+          subject: `New Volunteer Registration: ${volForm.name}`,
+          from_name: volForm.name,
+          email: volForm.email,
+          phone: volForm.phone,
+          category: volForm.category,
+          note: volForm.note,
+        }),
+      });
+      const data = await res.json();
+      if (data.success) {
+        setVolStatus("success");
+        setVolForm({ name: "", email: "", phone: "", category: "Daily Compassion Care", note: "" });
+      } else {
+        setVolStatus("error");
+      }
+    } catch {
+      setVolStatus("error");
+    }
+  };
 
   // Prevent background scroll
   useEffect(() => {
@@ -226,16 +262,32 @@ const VolunteerHero = () => {
               </div>
 
               {/* Form - Compact & All Visible */}
-              <form className="space-y-6" onSubmit={(e) => {
-                e.preventDefault();
-                alert("Thank you for your interest! We will contact you soon.");
-                setIsRegisterModalOpen(false);
-              }}>
+              {volStatus === "success" ? (
+                <div className="flex flex-col items-center justify-center py-16 text-center">
+                  <div className="w-20 h-20 bg-emerald-100 rounded-full flex items-center justify-center mb-6">
+                    <svg className="w-10 h-10 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
+                    </svg>
+                  </div>
+                  <h3 className="text-2xl font-bold text-stone-900 mb-3">Application Sent! 🎉</h3>
+                  <p className="text-stone-500 mb-8">Thank you for your interest! We will contact you soon.</p>
+                  <button
+                    onClick={() => { setVolStatus("idle"); setIsRegisterModalOpen(false); }}
+                    className="px-8 py-3 bg-emerald-600 text-white rounded-xl font-bold hover:bg-emerald-500 transition-all"
+                  >
+                    Close
+                  </button>
+                </div>
+              ) : (
+              <form className="space-y-6" onSubmit={handleVolSubmit}>
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-6">
                   <div className="group space-y-1 text-left">
                     <label className="text-[10px] font-black uppercase tracking-widest text-stone-400 group-focus-within:text-emerald-600 transition-colors">Full Name</label>
                     <input
                       type="text"
+                      name="name"
+                      value={volForm.name}
+                      onChange={handleVolChange}
                       required
                       placeholder="e.g. Rahul Sharma"
                       className="w-full py-2 bg-transparent border-b border-stone-100 focus:border-emerald-500 focus:outline-none transition-all placeholder:text-stone-300 font-medium text-base"
@@ -245,6 +297,9 @@ const VolunteerHero = () => {
                     <label className="text-[10px] font-black uppercase tracking-widest text-stone-400 group-focus-within:text-emerald-600 transition-colors">Email Address</label>
                     <input
                       type="email"
+                      name="email"
+                      value={volForm.email}
+                      onChange={handleVolChange}
                       required
                       placeholder="name@company.com"
                       className="w-full py-2 bg-transparent border-b border-stone-100 focus:border-emerald-500 focus:outline-none transition-all placeholder:text-stone-300 font-medium text-base"
@@ -254,6 +309,9 @@ const VolunteerHero = () => {
                     <label className="text-[10px] font-black uppercase tracking-widest text-stone-400 group-focus-within:text-emerald-600 transition-colors">Contact Number</label>
                     <input
                       type="tel"
+                      name="phone"
+                      value={volForm.phone}
+                      onChange={handleVolChange}
                       required
                       placeholder="+91 XXXX XXX XXX"
                       className="w-full py-2 bg-transparent border-b border-stone-100 focus:border-emerald-500 focus:outline-none transition-all placeholder:text-stone-300 font-medium text-base"
@@ -261,7 +319,12 @@ const VolunteerHero = () => {
                   </div>
                   <div className="group space-y-1 text-left">
                     <label className="text-[10px] font-black uppercase tracking-widest text-stone-400 group-focus-within:text-emerald-600 transition-colors">Preferred Category</label>
-                    <select className="w-full py-2 bg-transparent border-b border-stone-100 focus:border-emerald-500 focus:outline-none transition-all cursor-pointer font-medium text-base appearance-none">
+                    <select
+                      name="category"
+                      value={volForm.category}
+                      onChange={handleVolChange}
+                      className="w-full py-2 bg-transparent border-b border-stone-100 focus:border-emerald-500 focus:outline-none transition-all cursor-pointer font-medium text-base appearance-none"
+                    >
                       <option>Daily Compassion Care</option>
                       <option>Wellness Workshops</option>
                       <option>Spiritual Support</option>
@@ -273,6 +336,9 @@ const VolunteerHero = () => {
                 <div className="group space-y-2 text-left">
                   <label className="text-[10px] font-black uppercase tracking-widest text-stone-400 group-focus-within:text-emerald-600 transition-colors">Interest Note</label>
                   <textarea
+                    name="note"
+                    value={volForm.note}
+                    onChange={handleVolChange}
                     placeholder="Short note on why you'd like to join..."
                     rows="2"
                     className="w-full px-5 py-3 bg-stone-50 rounded-2xl border border-stone-100 focus:border-emerald-500 focus:bg-white focus:outline-none transition-all resize-none font-medium text-sm"
@@ -280,14 +346,30 @@ const VolunteerHero = () => {
                 </div>
 
                 <div className="pt-2">
+                  {volStatus === "error" && (
+                    <p className="text-red-500 text-sm font-medium mb-3">Something went wrong. Please try again.</p>
+                  )}
                   <button
                     type="submit"
-                    className="w-full py-5 bg-gradient-to-r from-emerald-600 to-teal-700 text-white rounded-2xl font-bold text-lg hover:from-emerald-500 hover:to-teal-600 transition-all hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-emerald-900/10 flex items-center justify-center gap-4 group"
+                    disabled={volStatus === "loading"}
+                    className="w-full py-5 bg-gradient-to-r from-emerald-600 to-teal-700 text-white rounded-2xl font-bold text-lg hover:from-emerald-500 hover:to-teal-600 transition-all hover:scale-[1.02] active:scale-[0.98] shadow-lg shadow-emerald-900/10 flex items-center justify-center gap-4 group disabled:opacity-60 disabled:cursor-not-allowed"
                   >
-                    <span>Confirm & Join Family</span>
-                    <svg className="w-5 h-5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                    </svg>
+                    {volStatus === "loading" ? (
+                      <>
+                        <svg className="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
+                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
+                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z" />
+                        </svg>
+                        Submitting...
+                      </>
+                    ) : (
+                      <>
+                        <span>Confirm & Join Family</span>
+                        <svg className="w-5 h-5 transform group-hover:translate-x-1 transition-transform" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+                        </svg>
+                      </>
+                    )}
                   </button>
                   <p className="text-center text-stone-400 text-[10px] mt-4">
                     By submitting, you agree to our
@@ -295,6 +377,7 @@ const VolunteerHero = () => {
                   </p>
                 </div>
               </form>
+              )}
             </div>
           </div>
         </div>
