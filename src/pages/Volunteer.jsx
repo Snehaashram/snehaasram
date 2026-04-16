@@ -2,11 +2,15 @@ import React from "react";
 import { Link } from "react-router-dom";
 import VolunteerHero from "../components/VolunteerHero";
 import CTA from "../components/CTA";
+import DeftForm from "../components/DeftForm";
+import VolunteerModal from "../components/VolunteerModal";
 
 function Volunteer({ onVisit }) {
+  const [isVolunteerModalOpen, setIsVolunteerModalOpen] = React.useState(false);
+
   return (
     <main className="bg-white">
-      <VolunteerHero />
+      <VolunteerHero onApply={() => setIsVolunteerModalOpen(true)} />
 
       {/* Why Volunteer Section */}
       <section className="py-12 md:py-24 bg-white overflow-hidden">
@@ -104,7 +108,7 @@ function Volunteer({ onVisit }) {
               </div>
               <div className="mt-16 relative z-10">
                 <button 
-                  onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
+                  onClick={() => setIsVolunteerModalOpen(true)}
                   className="px-10 py-5 bg-amber-500 text-stone-900 rounded-2xl font-bold text-lg hover:bg-amber-400 transition-all hover:scale-105 shadow-xl shadow-amber-900/10"
                 >
                   Apply to Register Now
@@ -323,7 +327,28 @@ function Volunteer({ onVisit }) {
           </div>
         </div>
       </section>
+
+      {/* Registration Form Section */}
+      <section id="volunteer-form" className="py-12 md:py-24 bg-white scroll-mt-24">
+        <div className="container mx-auto px-6">
+          <div className="max-w-4xl mx-auto">
+            <div className="text-center mb-12">
+              <h2 className="text-3xl md:text-5xl font-bold text-stone-900 mb-6 font-serif italic">Volunteer <span className="text-amber-600">Registration</span></h2>
+              <p className="text-stone-600">Fill out the form below and our team will get in touch with you shortly.</p>
+            </div>
+            <div className="bg-stone-50 rounded-[2rem] md:rounded-[3rem] p-4 md:p-12 shadow-inner border border-stone-100 min-h-[600px] text-stone-900">
+              <DeftForm />
+            </div>
+          </div>
+        </div>
+      </section>
+
       <CTA onVisitHome={onVisit} />
+
+      <VolunteerModal 
+        isOpen={isVolunteerModalOpen} 
+        onClose={() => setIsVolunteerModalOpen(false)} 
+      />
     </main>
   );
 }

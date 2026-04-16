@@ -1,43 +1,8 @@
-import React, { useState } from "react";
+import React from "react";
 import CTA from "../components/CTA";
-
-// ✅ Web3Forms Access Key — get yours free at https://web3forms.com (use chinmyaswain207@gmail.com)
-const WEB3FORMS_KEY = "026b37c3-9fdd-4efc-aefd-6b62ecdf2c19";
+import DeftForm from "../components/DeftForm";
 
 const Contact = () => {
-  const [formData, setFormData] = useState({ name: "", email: "", subject: "", message: "" });
-  const [status, setStatus] = useState("idle"); // idle | loading | success | error
-
-  const handleChange = (e) => setFormData({ ...formData, [e.target.name]: e.target.value });
-
-  const handleSubmit = async (e) => {
-    e.preventDefault();
-    setStatus("loading");
-    try {
-      const res = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: { "Content-Type": "application/json", Accept: "application/json" },
-        body: JSON.stringify({
-          access_key: WEB3FORMS_KEY,
-          subject: `[Sneh Aashram] Contact: ${formData.subject}`,
-          from_name: formData.name,
-          email: formData.email,
-          replyto: formData.email,
-          name: formData.name,
-          message: formData.message,
-        }),
-      });
-      const data = await res.json();
-      if (data.success) {
-        setStatus("success");
-        setFormData({ name: "", email: "", subject: "", message: "" });
-      } else {
-        setStatus("error");
-      }
-    } catch {
-      setStatus("error");
-    }
-  };
 
   return (
     <main className="bg-white">
@@ -118,102 +83,16 @@ const Contact = () => {
             {/* Contact Form */}
             <div className="rounded-[2rem] overflow-hidden shadow-xl w-full">
               {/* Coloured Header Bar */}
-              <div className="bg-gradient-to-r from-amber-500 to-orange-500 px-8 py-7">
+              <div className="bg-gradient-to-r from-emerald-600 to-teal-600 px-8 py-7">
                 <h3 className="text-2xl font-bold text-white">Send a Message</h3>
-                <p className="text-amber-100 text-sm mt-1">We reply within 24 hours ✦</p>
+                <p className="text-emerald-100 text-sm mt-1">We reply within 24 hours ✦</p>
               </div>
 
               {/* Form Body */}
-              <div className="bg-white px-8 py-8">
-              {status === "success" ? (
-                <div className="flex flex-col items-center justify-center py-12 text-center">
-                  <div className="w-20 h-20 bg-amber-100 rounded-full flex items-center justify-center mb-6">
-                    <svg className="w-10 h-10 text-amber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2.5" d="M5 13l4 4L19 7" />
-                    </svg>
-                  </div>
-                  <h3 className="text-2xl font-bold text-stone-900 mb-3">Message Sent! 🎉</h3>
-                  <p className="text-stone-500 mb-8">Thank you for reaching out. We'll get back to you soon.</p>
-                  <button
-                    onClick={() => setStatus("idle")}
-                    className="px-8 py-3 bg-amber-500 text-white rounded-xl font-bold hover:bg-amber-600 transition-all"
-                  >
-                    Send Another
-                  </button>
-                </div>
-              ) : (
-                <form className="space-y-5" onSubmit={handleSubmit}>
-                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                    <div>
-                      <label className="block text-stone-600 font-semibold mb-1.5 text-sm">Full Name</label>
-                      <input
-                        type="text"
-                        name="name"
-                        value={formData.name}
-                        onChange={handleChange}
-                        required
-                        placeholder="John Doe"
-                        className="w-full px-4 py-3 bg-amber-50 border border-amber-100 rounded-xl focus:outline-none focus:border-amber-400 focus:bg-white transition-all text-stone-800 placeholder:text-stone-300"
-                      />
-                    </div>
-                    <div>
-                      <label className="block text-stone-600 font-semibold mb-1.5 text-sm">Email Address</label>
-                      <input
-                        type="email"
-                        name="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        required
-                        placeholder="john@example.com"
-                        className="w-full px-4 py-3 bg-amber-50 border border-amber-100 rounded-xl focus:outline-none focus:border-amber-400 focus:bg-white transition-all text-stone-800 placeholder:text-stone-300"
-                      />
-                    </div>
-                  </div>
-                  <div>
-                    <label className="block text-stone-600 font-semibold mb-1.5 text-sm">Subject</label>
-                    <input
-                      type="text"
-                      name="subject"
-                      value={formData.subject}
-                      onChange={handleChange}
-                      required
-                      placeholder="How can we help?"
-                      className="w-full px-4 py-3 bg-amber-50 border border-amber-100 rounded-xl focus:outline-none focus:border-amber-400 focus:bg-white transition-all text-stone-800 placeholder:text-stone-300"
-                    />
-                  </div>
-                  <div>
-                    <label className="block text-stone-600 font-semibold mb-1.5 text-sm">Message</label>
-                    <textarea
-                      rows={5}
-                      name="message"
-                      value={formData.message}
-                      onChange={handleChange}
-                      required
-                      placeholder="Your message here..."
-                      className="w-full px-6 py-4 bg-white border border-stone-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-amber-500/20 focus:border-amber-500 transition-all resize-none box-border"
-                    ></textarea>
-                  </div>
-                  {status === "error" && (
-                    <p className="text-red-500 text-sm font-medium">Something went wrong. Please try again.</p>
-                  )}
-                  <button
-                    type="submit"
-                    disabled={status === "loading"}
-                    className="w-full py-5 bg-stone-900 text-white font-bold rounded-xl hover:bg-stone-800 transition-all hover:scale-[1.02] active:scale-[0.98] shadow-xl shadow-stone-900/10 box-border disabled:opacity-60 disabled:cursor-not-allowed flex items-center justify-center gap-3"
-                  >
-                    {status === "loading" ? (
-                      <>
-                        <svg className="w-5 h-5 animate-spin" fill="none" viewBox="0 0 24 24">
-                          <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                          <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8z" />
-                        </svg>
-                        Sending...
-                      </>
-                    ) : "Send Message"}
-                  </button>
-                </form>
-              )}
+              <div className="bg-white px-8 py-8 min-h-[500px] text-stone-900">
+                <DeftForm />
               </div>
+
             </div>
           </div>
         </div>

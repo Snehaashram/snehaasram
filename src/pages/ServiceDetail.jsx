@@ -7,7 +7,7 @@ const servicesData = {
     title: "Healthcare Excellence",
     subtitle: "Comprehensive Medical Support for a Worry-Free Life",
     description: "At Sneh Aashram, your health is our sacred priority. We provide a seamless integration of modern medical care and compassionate personal attention, ensuring that every resident feels safe, supported, and vital.",
-    image: "https://images.unsplash.com/photo-1581056771107-24ca5f033842?auto=format&fit=crop&q=80&w=1200",
+    image: "/Healthcare.jpeg",
     features: [
       {
         title: "24/7 Nursing Care",
@@ -42,7 +42,7 @@ const servicesData = {
     title: "Nutritional Dining",
     subtitle: "Savor the Taste of Health and Happiness",
     description: "We believe that good food is the foundation of a good life. Our culinary team focuses on creating meals that are not only nutritionally balanced but also a delight to the senses, using the freshest organic ingredients.",
-    image: "https://images.unsplash.com/photo-1547592166-23ac45744acd?auto=format&fit=crop&q=80&w=1200",
+    image: "/Hygienic.jpeg",
     features: [
       {
         title: "Farm-to-Table Organic",
@@ -77,7 +77,7 @@ const servicesData = {
     title: "Spiritual Wellness",
     subtitle: "Finding Peace and Purpose in Every Breath",
     description: "Spiritual health is as vital as physical health. Sneh Aashram provides an environment that nurtures the soul, offering various avenues for meditation, reflection, and inner growth.",
-    image: "https://images.unsplash.com/photo-1506126613408-eca07ce68773?auto=format&fit=crop&q=80&w=1200",
+    image: "/yoga2.jpeg",
     features: [
       {
         title: "Daily Meditation",
@@ -112,7 +112,7 @@ const servicesData = {
     title: "Recreational Activities",
     subtitle: "Active Days and Joyful Ways",
     description: "Retirement is the beginning of a new chapter of exploration. We offer a wide range of activities that keep our residents engaged, creative, and socially connected.",
-    image: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&q=80&w=1200",
+    image: "/Activities.jpeg",
     features: [
       {
         title: "Arts & Crafts",
@@ -244,7 +244,7 @@ const ServiceDetail = ({ onVisit }) => {
               <div className="md:col-span-2 mt-8">
                 <div className="h-64 rounded-[2.5rem] overflow-hidden shadow-2xl relative group">
                   <img 
-                    src="https://images.unsplash.com/photo-1516116216624-53e697fedbea?auto=format&fit=crop&q=80&w=2000"
+                    src="/family1.jpeg"
                     alt="Comfortable Environment"
                     className="w-full h-full object-cover transition-transform duration-1000 group-hover:scale-110"
                   />

@@ -38,6 +38,12 @@
   h1, h2, h3 {
     font-family: 'Playfair Display', serif;
   }
+
+  /* Force visibility for all form inputs - prevents invisible text in third-party embeds */
+  input, textarea, select, .deftform input, .deftform textarea {
+    color: #1f2937 !important;
+    caret-color: #1f2937 !important;
+  }
 }
 
 @layer utilities {
